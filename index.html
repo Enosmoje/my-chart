@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2026123105">
+<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010201">
 <title>Gold and Bitcoin chart</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -32,6 +32,7 @@ header.slim #stat{position:absolute;z-index:6;top:calc(100% + 34px);left:50%;tra
 @media(min-width:761px){#tools.two{width:82px;display:grid;grid-template-columns:1fr 1fr;align-content:start}#tools.two hr{grid-column:1/-1}}
 #mys{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}#mys button{border-color:var(--line);flex:1 1 120px}#mys p{flex:1 1 100%;margin:0;font-size:13px}#mys p:empty{display:none}#mys p button{flex:none;padding:3px 9px;margin-left:6px}
 #myd{width:min(420px,94vw);height:fit-content}#myd h2{margin:0}#myd p{margin:8px 0}#myd .col{display:grid;gap:8px;margin-top:14px}#myd .col button{text-align:left;padding:9px 12px;border-color:var(--line)}#myd small{display:block;font-weight:400;opacity:.8}
+#ai{font-size:13px;line-height:1.45}#ai p{margin:0 0 7px}.aic{padding:9px 11px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px}.aic b{font-size:14px}.aiv{float:right;font-weight:600}.aib{color:var(--up)}.ais{color:var(--dn)}.aiw{color:var(--dim)}#ai details{border:0;padding:0;margin:0 0 7px}#ai summary{font-size:13px;padding:3px 0}#ai li{margin:0 0 5px}#ai ul{margin:4px 0 8px;padding-left:18px}#ai input{width:100%;box-sizing:border-box;margin:0 0 7px}
 #ctw{gap:6px!important}#brick{width:82px;padding:7px 6px!important}#ct{padding:7px 4px;max-width:132px}
 header>div,header form{display:flex;gap:2px;align-items:center}
 .sym{display:grid;text-align:left;line-height:1.25;padding:4px 10px}
@@ -104,14 +105,15 @@ dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{backgr
 <div id="note" hidden></div>
 <main><nav id="tools" aria-label="Drawing tools"></nav><div id="wrap"><div id="chart"></div><div id="over"></div><div id="tip" hidden></div><div id="tmenu" hidden role="group" aria-label="All tools"></div><div id="ring" hidden role="alert"><div><b id="ringT"></b><div id="ringM"></div></div><button id="ringS" hidden></button><button id="ringX">Stop</button></div><button id="legBtn"></button><div id="nav" role="group" aria-label="Move and zoom"></div>
 <div id="props" hidden role="group" aria-label="Selected drawing"><input type="color" id="pc" aria-label="Color"><input id="ptext" maxlength="80" aria-label="Text" autocomplete="off"><select id="pw" aria-label="Thickness"><option value="1">Thin<option value="2">Medium<option value="3">Thick<option value="4">Heavy</select><select id="ps" aria-label="Line style"><option value="solid">Solid<option value="dash">Dashed<option value="dot">Dotted</select><button id="pcopy" title="Copy this drawing (Ctrl+C)">Copy</button><button id="pdel">Delete</button></div></div>
-<aside id="side"><div class="top"><h2>Indicators</h2><button id="hide">Hide panel</button></div><div id="mys"><button id="mysave">Save my setup</button><button id="myload">Load my setup</button><input type="file" id="myfile" hidden><p id="mymsg" role="status" class="dim"></p></div><details id="d1" open><summary>On this chart <span class="dim" id="cnt"></span></summary><div id="list"></div></details>
+<aside id="side"><div class="top"><h2>Indicators</h2><button id="hide">Hide panel</button></div><div id="mys"><button id="mysave">Save my setup</button><button id="myload">Load my setup</button><input type="file" id="myfile" hidden><p id="mymsg" role="status" class="dim"></p></div><details id="d8"><summary>AI agent <span class="dim" id="aisum"></span></summary><div id="ai"></div></details>
+<details id="d1" open><summary>On this chart <span class="dim" id="cnt"></span></summary><div id="list"></div></details>
 <details id="d2" open><summary>Add an indicator</summary><input type="search" id="find" placeholder="Search indicators" aria-label="Search indicators" autocomplete="off"><div class="lib" id="lib"></div></details>
 <details id="d3" open><summary>Your own indicator</summary><p class="dim" style="margin:0 0 8px">Paste Pine Script code, the same code you use in TradingView. It is saved in this browser.</p><button class="main" id="new">New Pine script</button></details>
 <details id="d5"><summary>Alarm</summary><div id="astat"></div><div class="set" id="als"></div><div id="alog"></div><p class="dim">Rings just after a candle closes, on the timeframe you chose for each symbol. The page must stay open. The alarms in the ntfy app on your phone come from a server and also work with this page closed.</p></details>
 <details id="d7"><summary>Signal score</summary><div id="score"></div><p class="dim">Counts every signal on the candles loaded now, for this symbol and timeframe. Won = price moved 1.5 ATR its way before 1.5 ATR against it, so 50% is luck. After spread = average result per trade, where 1.00 is the amount risked.</p><div class="set"><label for="spr">Spread in $</label><input type="number" id="spr" min="0" step="0.01"></div></details>
 <details id="d6"><summary>Labels</summary><div class="set" id="labs"></div></details>
 <details id="d4"><summary>Chart colors</summary><div class="set" id="cols"></div></details>
-<p class="dim" id="ver">Chart version 31 Dec 2026, no. 5</p></aside></main>
+<p class="dim" id="ver">Chart version 2 Jan 2027, no. 1</p></aside></main>
 <dialog id="mkt" aria-labelledby="mkh"><div class="hd"><h2 id="mkh">Find a market</h2><button id="mkx">Close</button></div><input type="search" id="mkq" placeholder="Search: silver, tesla, oil, zar, eth" aria-label="Search markets" autocomplete="off"><div id="mkc" role="group" aria-label="Kind of market"></div><div id="mkl"></div><p class="dim" style="margin:0;font-size:12px">Prices are from Binance. Metals, oil and shares are futures that follow the real price, so they can differ a little from your broker.</p></dialog>
 <dialog id="myd" aria-labelledby="myh"><h2 id="myh">Load this setup?</h2><p id="myi"></p><div class="col"><button class="main" id="myall">Replace my setup<small>Indicators, settings, drawings and alarm choices. You can undo this.</small></button><button id="mydraw">Add only the drawings<small>Keeps everything you have now.</small></button><button id="myno">Cancel</button></div></dialog>
 <dialog id="tfd" aria-label="Custom timeframe"><form id="tfForm"><h2 style="margin:0">Custom timeframe</h2><div class="two"><input type="number" id="tfn" min="1" step="1" value="45" required aria-label="Number"><select id="tfu" aria-label="Unit"><option value="m">minutes<option value="h">hours<option value="d">days<option value="w">weeks</select></div><div class="err" id="tferr" role="alert" style="margin:0"></div><div class="end"><button type="button" id="tfx">Cancel</button><button class="main">Add</button></div></form></dialog>
@@ -3602,6 +3604,7 @@ function legend(){
  const pc=el('i',{textContent:`${ch>=0?'+':''}${ch.toFixed(2)}%`});pc.style.color=ch>=0?'var(--up)':'var(--dn)';first.append(pc);
  const mainL=el('div',{className:'leg m'},first);mainL.style.top='8px';o.append(mainL);
  if(st.inds.some(i=>i.on&&canRing(i)))first.querySelector('b').after(el('button',{className:'sigb',textContent:fewer()?'Fewer signals':'All signals',title:fewer()?'Show every signal':'Hide signals that did no better than luck',onclick(){setSig(fewer()?'all':'few')}}));
+ {if(aiSym!==st.sym)aiLines();const v=aiView();if(v){const B=el('button',{className:'sigb '+AIC[v.view],textContent:'AI: '+v.view+(v.view==='WAIT'?'':' '+v.confidence+'%'),title:v.reason,onclick:aiShow});first.querySelector('b').after(B)}}
  const pw=chart.priceScale('right').width();
  const vi=vpInd();if(vi&&!st.ui?.leg){const v=profile(vpOpt(vi)),e=el('div',{textContent:vi.name});e.style.color='var(--dim)';if(v){const k=el('i',{textContent:`POC ${fmt(v.pocP)}  VAH ${fmt(v.vah)}  VAL ${fmt(v.val)}`});e.append(k)}mainL.append(e)}
  for(const s of [...shown,...gxTable()]){const row=el('div',{textContent:s.i.name});row.style.color='var(--dim)';const off=bars.findIndex(q=>q.openTime===s.r.t0);
@@ -4218,7 +4221,35 @@ $('tfx').onclick=()=>$('tfd').close();
 
 // ── Save and load the whole setup as a file, to move it to another address, phone or computer
 const APP='gold-bitcoin-chart',BEFORE='before-load';
-const mySetup=()=>{const{ui,at,alarm,...o}=JSON.parse(JSON.stringify(st)),{log,done,awake,...al}=alarm||{};return{...o,alarm:al}};
+// ── AI agent: it runs on the server. This page only shows its latest view, its open calls and its score
+const AIURL='https://mslevzkqihxrobbkdqzu.supabase.co/functions/v1/chart-agent',AIM={gold:['Gold','PAXGUSDT'],bitcoin:['Bitcoin','BTCUSDT']},AIC={BUY:'aib',SELL:'ais',WAIT:'aiw'};
+let aiD=null,aiErr='',aiLn=[],aiAt=0,aiSym='';
+const aiId=()=>/^(PAXG|XAU)/.test(st.sym)?'gold':st.sym.startsWith('BTCUSD')?'bitcoin':'',aiOld=v=>Date.now()-v.at>36e5;
+function aiView(){const v=aiD?.markets?.[aiId()];return v&&!v.shut&&!aiOld(v)?v:null}
+function aiShow(){if($('side').hidden)$('toggle').click();$('d8').open=true;$('d8').scrollIntoView()}
+function aiLines(){for(const l of aiLn)try{candle.removePriceLine(l)}catch{}aiLn=[];aiSym=st.sym;const id=aiId(),c=aiD?.open?.[id];if(!c||AIM[id][1]!==st.sym)return;aiLn=[['AI '+(c.dir>0?'buy':'sell'),c.entry,'#959cab'],['AI wrong',c.stop,'#ef5350'],['AI target',c.target,'#26a69a']].map(([title,price,color])=>candle.createPriceLine({price,color,title,lineWidth:1,lineStyle:2,axisLabelVisible:true}))}
+function aiDraw(){const E=el('div'),p=(t,c)=>{const n=el('p',{textContent:t});if(c)n.className=c;return n},ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'},R=x=>(x>0?'+':'')+x.toFixed(2)+'R';
+ if(!st.ai){const i=el('input',{type:'text',placeholder:'Private code',autocomplete:'off'});E.append(p('Not connected on this device. Open your private link once, or paste the code here.','dim'),i,el('button',{textContent:'Connect',onclick(){const v=i.value.trim().split('ai=').pop();if(/^[a-f0-9]{24}$/.test(v)){st.ai=v;save();aiLoad(true)}else i.value=''}}));$('aisum').textContent=''}
+ else if(!aiD)E.append(p(aiErr||'Loading…','dim'));
+ else{if(aiErr)E.append(p(aiErr,'ais'));if(aiD.problem)E.append(p('Problem: '+aiD.problem,'ais'));
+  for(const[id,[name]]of Object.entries(AIM)){const v=aiD.markets[id],c=aiD.open[id],k=el('div',{className:'aic'}),dp=id==='gold'?2:0,f=x=>x.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});E.append(k);
+   if(!v||v.shut){k.append(el('b',{textContent:name}),p(id==='gold'?'Gold is closed for the weekend. The agent starts again Monday at about 01:00.':'No view yet.','dim'));if(!c)continue}
+   else{const q=el('span',{className:'aiv '+AIC[v.view],textContent:v.view+(v.view==='WAIT'?'':`, ${v.confidence}% sure`)});k.append(q,el('b',{textContent:name}),p(v.reason));if(v.note)k.append(p(v.note,'dim'));if(v.watch)k.append(p('Watching: '+v.watch,'dim'))}
+   if(c)k.append(p(`Open call: ${c.dir>0?'BUY':'SELL'} from ${f(c.entry)}. Wrong at ${f(c.stop)}. Target ${f(c.target)}. ${ago(c.t)}.`),...(c.quiet?[p('This kind of call has been losing, so it did not ring.','dim')]:[]));
+   if(v&&!v.shut)k.append(p('Checked '+ago(v.at)+(aiOld(v)?'. This view is old.':''),'dim'))}
+  const t=aiD.total;E.append(p(t?`Score: ${t.n} closed call${t.n===1?'':'s'}, ${Math.round(100*t.won/t.n)}% won, ${R(t.avg)} on average.`+(t.n<30?' Too few to trust yet (30 or more).':''):'Score: no closed calls yet.'));
+  const more=(h,L)=>{if(L.length)E.append(el('details',{},el('summary',{textContent:h}),el('ul',{},...L.map(x=>el('li',{textContent:x})))))};
+  more('Last calls',aiD.calls.map(c=>`${new Date(c.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} ${AIM[c.market][0]} ${c.dir>0?'BUY':'SELL'}: ${c.how}, ${R(c.r)}`));
+  more('Score by kind of call',Object.entries(aiD.groups).map(([k,g])=>`${k[0].toUpperCase()+k.slice(1)}: ${g.n}, ${Math.round(100*g.won/g.n)}% won, ${R(g.avg)}`));more('What it has learned',aiD.lessons);
+  E.append(p(`1R = the distance to "wrong". Cost this month: $${aiD.cost.toFixed(2)} of $${aiD.cap}. On trial. General market view, not financial advice.`,'dim'));
+  const v=aiView();$('aisum').textContent=v?v.view:''}
+ const was=[...$('ai').querySelectorAll('details')].filter(d=>d.open).map(d=>d.firstChild.textContent);$('ai').replaceChildren(E);for(const d of $('ai').querySelectorAll('details'))d.open=was.includes(d.firstChild.textContent)}
+async function aiLoad(force){if(!st.ai||(!force&&(document.hidden||Date.now()-aiAt<17e4))){aiDraw();return}aiAt=Date.now();
+ try{const r=await fetch(AIURL+'?code='+st.ai,{signal:AbortSignal.timeout(15000)});if(r.status===401){delete st.ai;save();aiD=null;aiErr=''}else if(!r.ok)throw 0;else{aiD=await r.json();aiErr=''}}catch{aiErr='Could not reach the AI agent. Trying again soon.'}
+ aiDraw();aiLines();legend()}
+{const m=/[#&]ai=([a-f0-9]{24})$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{st.ai=m[1];save();aiLoad(true).then(aiShow)},1500)}else setTimeout(()=>aiLoad(true),1500)}
+setInterval(aiLoad,3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)aiLoad()});
+const mySetup=()=>{const{ui,at,alarm,ai,...o}=JSON.parse(JSON.stringify(st)),{log,done,awake,...al}=alarm||{};return{...o,alarm:al}};
 const count=d=>Object.values(d||{}).reduce((n,a)=>n+a.length,0),plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 // Only known fields of the right kind are taken from a file, so a damaged file cannot break the page
 function checkSetup(o){const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},str=(x,n)=>typeof x==='string'&&x.length<=n,SYM=/^[A-Z0-9]{2,24}(\.P)?$/,HEX=/^#[0-9a-f]{6}$/i,pick=(x,f)=>Object.fromEntries(Object.entries(obj(x)).filter(([k,v])=>f(k,v)));
@@ -4243,7 +4274,7 @@ $('myfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 $('myno').onclick=()=>$('myd').close();
 $('mydraw').onclick=()=>{$('myd').close();let n=0;for(const k in loaded.draw){const have=st.draw[k]||(st.draw[k]=[]),b=k===st.sym?snap():null,ids=new Set(have.map(d=>d.id));for(const d of loaded.draw[k])if(!ids.has(d.id)){have.push(d);n++}if(b!==null)mark(b)}save();bar();ask();myMsg(n?`Added ${plural(n,'drawing')}.`:'You already have all of those drawings.')};
 async function useSetup(o,flag){frozen=true;await putNow(KEY,JSON.stringify({...o,at:Math.max(Date.now(),(st.at||0)+1)}));try{sessionStorage.setItem('setup',flag)}catch{}location.reload()}
-$('myall').onclick=async()=>{$('myd').close();save();await putNow(BEFORE,JSON.stringify(st));const o={...loaded,ui:st.ui};o.alarm.awake=AL.awake;o.tf=o.tfBy[o.sym]||'1h';useSetup(o,'loaded')};
+$('myall').onclick=async()=>{$('myd').close();save();await putNow(BEFORE,JSON.stringify(st));const o={...loaded,ui:st.ui};o.alarm.awake=AL.awake;if(st.ai)o.ai=st.ai;o.tf=o.tfBy[o.sym]||'1h';useSetup(o,'loaded')};
 {let f='';try{f=sessionStorage.getItem('setup')||'';sessionStorage.removeItem('setup')}catch{}
  if(f==='loaded'){$('side').hidden=false;myMsg('Your setup is loaded.',el('button',{textContent:'Undo',async onclick(){let t=await dbGet(BEFORE);try{t=t||localStorage.getItem(BEFORE)}catch{}if(t)useSetup(JSON.parse(t),'undone')}}))}else if(f==='undone'){$('side').hidden=false;myMsg('Your earlier setup is back.')}
  var keepSide=!!f}
