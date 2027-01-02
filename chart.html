@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010206">
+<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010207">
 <title>TradeNBias Charts</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -116,7 +116,7 @@ dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{backgr
 <details id="d7"><summary>Signal score</summary><div id="score"></div><p class="dim">Counts every signal on the candles loaded now, for this symbol and timeframe. Won = price moved 1.5 ATR its way before 1.5 ATR against it, so 50% is luck. After spread = average result per trade, where 1.00 is the amount risked.</p><div class="set"><label for="spr">Spread in $</label><input type="number" id="spr" min="0" step="0.01"></div></details>
 <details id="d6"><summary>Labels</summary><div class="set" id="labs"></div></details>
 <details id="d4"><summary>Chart colors</summary><div class="set" id="cols"></div></details>
-<p class="dim" id="ver">TradeNBias Charts, version 2 Jan 2027, no. 6</p></aside></main>
+<p class="dim" id="ver">TradeNBias Charts, version 2 Jan 2027, no. 7</p></aside></main>
 <dialog id="mkt" aria-labelledby="mkh"><div class="hd"><h2 id="mkh">Find a market</h2><button id="mkx">Close</button></div><input type="search" id="mkq" placeholder="Search: silver, tesla, oil, zar, eth" aria-label="Search markets" autocomplete="off"><div id="mkc" role="group" aria-label="Kind of market"></div><div id="mkl"></div><p class="dim" style="margin:0;font-size:12px">Prices are from Binance. Metals, oil and shares are futures that follow the real price, so they can differ a little from your broker.</p></dialog>
 <dialog id="myd" aria-labelledby="myh"><h2 id="myh">Load this setup?</h2><p id="myi"></p><div class="col"><button class="main" id="myall">Replace my setup<small>Indicators, settings, drawings and alarm choices. You can undo this.</small></button><button id="mydraw">Add only the drawings<small>Keeps everything you have now.</small></button><button id="myno">Cancel</button></div></dialog>
 <dialog id="agd" aria-labelledby="agh"><form id="agf"><h2 id="agh" style="margin:0">Add your AI agent</h2>
@@ -2651,8 +2651,8 @@ if barstate.isconfirmed and not na(rsi)
 <script type="text/plain" id="emax">//@version=6
 indicator("EMA Cross", overlay = true, max_labels_count = 500)
 
-// BUY  = price passes up through the 8 EMA and moves away from it with strength
-// SELL = price passes down through the 8 EMA and moves away from it with strength
+// EB (EMA buy)  = price passes up through the 8 EMA and moves away from it with strength
+// ES (EMA sell) = price passes down through the 8 EMA and moves away from it with strength
 // A cross that starts weak can still give its signal within a few candles, if a strong candle follows.
 // The % is the strength of the cross, 10 to 100. It is not the chance of winning.
 // Each mark is decided when a candle closes. It is never moved or removed afterwards.
@@ -2702,7 +2702,7 @@ if barstate.isconfirmed and not na(ema) and not na(atr)
         string w = buy ? "BUY" : "SELL"
         string why = "Price " + (cross ? "passed " + (buy ? "above" : "below") : "is moving " + (buy ? "up" : "down") + ", away from") + " the " + str.tostring(len) + " EMA"
         color  c = buy ? colBuy : colSell
-        label.new(bar_index, buy ? low : high, w + (showPct ? " " + p : ""), style = buy ? label.style_label_up : label.style_label_down, color = big ? c : color.new(c, 50), textcolor = colTxt, size = size.small, tooltip = w + ", strength " + p + ". " + why)
+        label.new(bar_index, buy ? low : high, (buy ? "EB" : "ES") + (showPct ? " " + p : ""), style = buy ? label.style_label_up : label.style_label_down, color = big ? c : color.new(c, 50), textcolor = colTxt, size = size.small, tooltip = "EMA " + w + ", strength " + p + ". " + why)
         // The alarm rings for strong moves only
         if big
             wait := -1
@@ -3538,7 +3538,7 @@ if(!SYMS.some(q=>q[0]===st.sym))SYMS.push([st.sym,st.sym]);
 Object.defineProperty(st,'tf',{enumerable:true,get:()=>tfOf(st.sym),set:v=>{st.tfBy[st.sym]=v}});
 // Saved copies of earlier built-in scripts that were never edited move to the current version
 const hash=t=>{let h=0;for(const c of t.trim().replace(/\r/g,''))h=(Math.imul(h,31)+c.codePointAt(0))>>>0;return h};
-const OLD={"4128135853":"LongWave","2414230165":"Smart Entry","788059388":"Smart Entry","2546046708":"Entry Check","3614699438":"Big Buy Sell","1443250244":"Big Buy Sell","3124829155":"ABCD Strength","1847331137":"ABCD Strength","4096921919":"ABCD Strength","649095573":"Simple Buy Sell","800062233":"Supertrend","901138486":"EMA 20 / 50","1305904757":"Bollinger Bands","2067340962":"MACD","2539632599":"RSI","3572436569":"ABCD Strength","3942444110":"ABCD Strength","3805135401":"RSI Trend","2719507921":"RSI Trend","594437818":"RSI","1118942602":"RSI Trend","1166698476":"RSI","1913459967":"RSI Trend"};
+const OLD={"909622852":"EMA Cross","4128135853":"LongWave","2414230165":"Smart Entry","788059388":"Smart Entry","2546046708":"Entry Check","3614699438":"Big Buy Sell","1443250244":"Big Buy Sell","3124829155":"ABCD Strength","1847331137":"ABCD Strength","4096921919":"ABCD Strength","649095573":"Simple Buy Sell","800062233":"Supertrend","901138486":"EMA 20 / 50","1305904757":"Bollinger Bands","2067340962":"MACD","2539632599":"RSI","3572436569":"ABCD Strength","3942444110":"ABCD Strength","3805135401":"RSI Trend","2719507921":"RSI Trend","594437818":"RSI","1118942602":"RSI Trend","1166698476":"RSI","1913459967":"RSI Trend"};
 for(const i of st.inds){const k=i.src&&OLD[hash(i.src)];if(k)i.src=LIB[k]}
 let frozen=false;const save=()=>{if(frozen)return;st.at=Math.max(Date.now(),(st.at||0)+1);const t=JSON.stringify(st);try{localStorage.setItem(KEY,t)}catch{}dbPut(KEY,t)};
 const res={}, errs={}; let openSet=null;
@@ -4175,7 +4175,7 @@ function shortText(t,y){const f=t.split('\n')[0];let m;
  if(m=/^(PASS|FAIL|WAIT)(?:ED|ING)(.*)$/.exec(f))return m[1]+m[2];
  if(/^(High|Low)/.test(f))return f+(y==null||/\d/.test(f)?'':' '+fmt(y));
  return f.replace(/^BUY /i,'B ').replace(/^SELL /i,'S ').replace(/^LONG /,'L ').replace(/^SHORT /,'SH ').replace(/^Past ([AB])/,'P$1').replace(/ forming/,'').replace(/ past the? ?/,' past ').replace(/ to ([AB])/,'$1').replace(/^(Old|At) ([ABCD]).*/,'$1 $2')}
-const rank=t=>/^NOW|^PUSHED|^PULLED|BLOCKED|^QUIET/.test(t)?7:/^(High|Low)/.test(t)?5:/^(STRONG|PASSED|FAILED|WAITING|[BS]( \d+%)?$|(UP|DN)\??( \d+%)?$)/.test(t)?4:/^(REVERSAL|TURN|LONG|SHORT|Past)/.test(t)?3:/^(Old|At |Cancelled)/.test(t)?0:2;
+const rank=t=>/^NOW|^PUSHED|^PULLED|BLOCKED|^QUIET/.test(t)?7:/^(High|Low)/.test(t)?5:/^(STRONG|PASSED|FAILED|WAITING|E?[BS]( \d+%)?$|(UP|DN)\??( \d+%)?$)/.test(t)?4:/^(REVERSAL|TURN|LONG|SHORT|Past)/.test(t)?3:/^(Old|At |Cancelled)/.test(t)?0:2;
 const clear=c=>{const m=/^#[0-9a-f]{6}([0-9a-f]{2})$/i.exec(c||'');return m?parseInt(m[1],16)<60:c===''||c==='transparent'};
 const SS={auto:10,tiny:9,small:10,normal:11,large:13,huge:16};
 let HITS=[],labAsk=()=>{};
