@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="landing-version" content="2027010201">
+<html lang="en"><head><meta charset="utf-8"><meta name="landing-version" content="2027010202">
 <script>
 // The private link, and people who chose to skip this page, go straight to the chart
 (function(){var h=location.hash,go=false;try{go=localStorage.getItem('tnb-skip')==='1'||!!(JSON.parse(localStorage.getItem('gold-btc-chart-v1')||'{}').ai)}catch(e){}
@@ -22,7 +22,7 @@ h2{font-size:clamp(28px,4vw,44px)}h3{font-size:19px;font-weight:680;line-height:
 .top{background:var(--petrol);color:#eef6f4;overflow:hidden}
 .bar{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:110%;text-decoration:none;font-size:19px}.logo svg{color:var(--gold)}
-.bar nav{display:flex;gap:26px;font-size:15.500px}.bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.bar nav{display:flex;align-items:center;gap:26px;font-size:15.500px}.bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}.bar nav .home{border:1.5px solid currentColor;border-radius:6px;padding:9px 14px;white-space:nowrap}
 h1{font-size:clamp(40px,7.400vw,92px);max-width:11ch;padding:44px 0 0}
 .lead{display:flex;gap:28px 64px;align-items:end;justify-content:space-between;flex-wrap:wrap;padding:26px 0 40px}.lead p{font-size:20px;line-height:1.45;max-width:46ch;color:#d3e6e2}
 .go{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.go label{font-size:14.500px;color:#b9d4cf;display:flex;gap:8px;align-items:center}.go input{accent-color:var(--gold);width:16px;height:16px}
@@ -44,10 +44,10 @@ details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px 
 .end{background:var(--gold);color:#1c1503;padding:64px 0}.end .w{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}.end .btn{background:var(--ink);color:#fff}.end .btn:hover{background:#1d3f44}
 footer{background:var(--ink);color:#bcd0cb;padding:44px 0 54px;font-size:14.500px}footer p{max-width:92ch}footer p+p{margin-top:12px}footer a{text-underline-offset:3px}
 @media(max-width:860px){.lv,.two,.shot .hd,.feat{grid-template-columns:1fr}#line{height:180px}section{padding:60px 0}.bar nav a:not(.keep){display:none}h1{padding-top:22px}.ways{grid-template-columns:1fr}.pick output{margin-left:0;width:100%}}
-@media(max-width:480px){.bar nav{display:none}}
+@media(max-width:480px){.bar nav a:not(.home){display:none}.logo{font-size:17px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="top"><div class="w bar"><a class="logo" href="#home"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 21 9.500 3M10.500 21 16 3M17 21 20 11" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg>TradeNBias Charts</a><nav><a href="#agent">Your AI agent</a><a href="#tests">Our tests</a><a href="#questions">Questions</a><a class="keep" href="chart.html">Open the chart</a></nav></div>
+<div class="top"><div class="w bar"><a class="logo" href="#home"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 21 9.500 3M10.500 21 16 3M17 21 20 11" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg>TradeNBias Charts</a><nav><a class="home keep" href="https://tradenbias.com/">Main site</a><a href="#agent">Your AI agent</a><a href="#tests">Our tests</a><a href="#questions">Questions</a><a class="keep" href="chart.html">Open the chart</a></nav></div>
 <div class="w"><h1>See which way the market leans.</h1>
 <div class="lead"><p>Free live charts for gold, Bitcoin and hundreds of other markets. Add your own AI agent and let it watch with you. No account needed.</p><div class="go"><a class="btn" href="chart.html">Open the chart</a><label><input type="checkbox" id="skip">Go straight to the chart next time</label></div></div></div>
 <div class="live"><div class="w"><div class="pick" role="group" aria-label="Market"><button data-s="PAXGUSDT" aria-pressed="true">Gold</button><button data-s="BTCUSDT" aria-pressed="false">Bitcoin</button><output id="px" aria-live="off"></output></div>
@@ -82,7 +82,8 @@ footer{background:var(--ink);color:#bcd0cb;padding:44px 0 54px;font-size:14.500p
 
 <section class="end"><div class="w"><h2>Look at the lean for yourself</h2><a class="btn" href="chart.html">Open the chart</a></div></section>
 <footer><div class="w"><p><strong>Risk notice.</strong> Trading can lose you money, and trading with borrowed money can lose it fast. Everything on this site, AI views included, is general information and can be wrong. It is not financial advice. Do not trade money you cannot afford to lose.</p>
-<p>Charts are drawn with Lightweight Charts by <a href="https://www.tradingview.com/" rel="noopener">TradingView</a>. Indicators run on <a href="https://github.com/QuantForgeOrg/PineTS" rel="noopener">PineTS</a> (AGPL-3.0). The <a href="https://github.com/Enosmoje/my-chart" rel="noopener">source code of this site</a> is public. Prices come from Binance. TradeNBias is independent and not connected with TradingView, Binance or any AI company named here.</p></div></footer>
+<p>Charts are drawn with Lightweight Charts by <a href="https://www.tradingview.com/" rel="noopener">TradingView</a>. Indicators run on <a href="https://github.com/QuantForgeOrg/PineTS" rel="noopener">PineTS</a> (AGPL-3.0). The <a href="https://github.com/Enosmoje/my-chart" rel="noopener">source code of this site</a> is public. Prices come from Binance. TradeNBias is independent and not connected with TradingView, Binance or any AI company named here.</p>
+<p><a href="https://tradenbias.com/">Back to tradenbias.com</a></p></div></footer>
 <script>
 const $=i=>document.getElementById(i),API=['https://data-api.binance.vision/api/v3/','https://api.binance.com/api/v3/'],TF=[['5m','5 minutes'],['15m','15 minutes'],['1h','1 hour'],['4h','4 hours']];let sym='PAXGUSDT',gen=0;
 try{$('skip').checked=localStorage.getItem('tnb-skip')==='1'}catch{}$('skip').onchange=e=>{try{e.target.checked?localStorage.setItem('tnb-skip','1'):localStorage.removeItem('tnb-skip')}catch{}};
