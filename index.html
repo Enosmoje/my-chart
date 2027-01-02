@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010201">
+<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010203">
 <title>Gold and Bitcoin chart</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -32,7 +32,7 @@ header.slim #stat{position:absolute;z-index:6;top:calc(100% + 34px);left:50%;tra
 @media(min-width:761px){#tools.two{width:82px;display:grid;grid-template-columns:1fr 1fr;align-content:start}#tools.two hr{grid-column:1/-1}}
 #mys{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}#mys button{border-color:var(--line);flex:1 1 120px}#mys p{flex:1 1 100%;margin:0;font-size:13px}#mys p:empty{display:none}#mys p button{flex:none;padding:3px 9px;margin-left:6px}
 #myd{width:min(420px,94vw);height:fit-content}#myd h2{margin:0}#myd p{margin:8px 0}#myd .col{display:grid;gap:8px;margin-top:14px}#myd .col button{text-align:left;padding:9px 12px;border-color:var(--line)}#myd small{display:block;font-weight:400;opacity:.8}
-#ai{font-size:13px;line-height:1.45}#ai p{margin:0 0 7px}.aic{padding:9px 11px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px}.aic b{font-size:14px}.aiv{float:right;font-weight:600}.aib{color:var(--up)}.ais{color:var(--dn)}.aiw{color:var(--dim)}#ai details{border:0;padding:0;margin:0 0 7px}#ai summary{font-size:13px;padding:3px 0}#ai li{margin:0 0 5px}#ai ul{margin:4px 0 8px;padding-left:18px}#ai input{width:100%;box-sizing:border-box;margin:0 0 7px}
+#ai{font-size:13px;line-height:1.45}#ai p{margin:0 0 7px}.aic{padding:9px 11px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px}.aic b{font-size:14px}.aiv{float:right;font-weight:600}.aib{color:var(--up)}.ais{color:var(--dn)}.aiw{color:var(--dim)}#ai details{border:0;padding:0;margin:0 0 7px}#ai summary{font-size:13px;padding:3px 0}/*aiz*/.aiz{width:100%;border-collapse:collapse;margin:2px 0 8px;font-size:12px}.aiz caption{text-align:left;font-weight:600;padding:2px 0}.aiz td{padding:3px 6px 3px 0;border-top:1px solid var(--line);white-space:nowrap}.aiz td:last-child{text-align:right;padding-right:0}.aiz i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}.zhigh{background:#f2c94c}.zmedium{background:#5b9cf6}.zlow{background:#6b7280}#ai li{margin:0 0 5px}#ai ul{margin:4px 0 8px;padding-left:18px}#ai input{width:100%;box-sizing:border-box;margin:0 0 7px}
 #ctw{gap:6px!important}#brick{width:82px;padding:7px 6px!important}#ct{padding:7px 4px;max-width:132px}
 header>div,header form{display:flex;gap:2px;align-items:center}
 .sym{display:grid;text-align:left;line-height:1.25;padding:4px 10px}
@@ -113,7 +113,7 @@ dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{backgr
 <details id="d7"><summary>Signal score</summary><div id="score"></div><p class="dim">Counts every signal on the candles loaded now, for this symbol and timeframe. Won = price moved 1.5 ATR its way before 1.5 ATR against it, so 50% is luck. After spread = average result per trade, where 1.00 is the amount risked.</p><div class="set"><label for="spr">Spread in $</label><input type="number" id="spr" min="0" step="0.01"></div></details>
 <details id="d6"><summary>Labels</summary><div class="set" id="labs"></div></details>
 <details id="d4"><summary>Chart colors</summary><div class="set" id="cols"></div></details>
-<p class="dim" id="ver">Chart version 2 Jan 2027, no. 1</p></aside></main>
+<p class="dim" id="ver">Chart version 2 Jan 2027, no. 3</p></aside></main>
 <dialog id="mkt" aria-labelledby="mkh"><div class="hd"><h2 id="mkh">Find a market</h2><button id="mkx">Close</button></div><input type="search" id="mkq" placeholder="Search: silver, tesla, oil, zar, eth" aria-label="Search markets" autocomplete="off"><div id="mkc" role="group" aria-label="Kind of market"></div><div id="mkl"></div><p class="dim" style="margin:0;font-size:12px">Prices are from Binance. Metals, oil and shares are futures that follow the real price, so they can differ a little from your broker.</p></dialog>
 <dialog id="myd" aria-labelledby="myh"><h2 id="myh">Load this setup?</h2><p id="myi"></p><div class="col"><button class="main" id="myall">Replace my setup<small>Indicators, settings, drawings and alarm choices. You can undo this.</small></button><button id="mydraw">Add only the drawings<small>Keeps everything you have now.</small></button><button id="myno">Cancel</button></div></dialog>
 <dialog id="tfd" aria-label="Custom timeframe"><form id="tfForm"><h2 style="margin:0">Custom timeframe</h2><div class="two"><input type="number" id="tfn" min="1" step="1" value="45" required aria-label="Number"><select id="tfu" aria-label="Unit"><option value="m">minutes<option value="h">hours<option value="d">days<option value="w">weeks</select></div><div class="err" id="tferr" role="alert" style="margin:0"></div><div class="end"><button type="button" id="tfx">Cancel</button><button class="main">Add</button></div></form></dialog>
@@ -2446,6 +2446,7 @@ bool   ringAll = input.bool(true, "Alarm also for light marks", group = G3)
 string G5 = "Breakouts"
 bool   showBrk  = input.bool(true, "Show breakouts (UP / DN)", group = G5, tooltip = "UP? or DN? = the RSI broke out of its channel, price has not yet. UP or DN = price closed out of its own channel too.")
 bool   showEar  = input.bool(true, "Show the early ones (UP? / DN?)", group = G5)
+bool   showPow  = input.bool(true, "Show the strength % of breakouts", group = G5, tooltip = "How strong the RSI breakout is. Stronger ones were followed by price more often. It is not the chance of winning.")
 bool   showPch  = input.bool(false, "Show the price channel at a breakout", group = G5)
 int    chMin    = input.int(16, "Shortest channel (candles)", minval = 8, maxval = 60, group = G5)
 int    chMax    = input.int(60, "Longest channel (candles)", minval = 10, maxval = 60, group = G5)
@@ -2544,6 +2545,10 @@ f_channel(array<float> xs, array<float> hs, array<float> ls, int n) =>
         d := math.min(d, array.get(ls, s + j) - c - m * j)
     [m, c + m * (n - 1) + u, c + m * (n - 1) + d]
 
+// Strength of a breakout, 10 to 100: how far the RSI passed its line, how big its last step was, and how close price is to leaving its own channel
+f_power(float past, float jump, float place) =>
+    int(math.round(10 + 45 * math.max(0, math.min(1, (past - 1.5) / 5)) + 20 * math.max(0, math.min(1, jump / 10)) + 25 * math.max(0, math.min(1, (place - 0.6) / 0.5))))
+
 var array<float> rs = array.new_float()
 var int cLen  = 0
 var int cBack = 999
@@ -2557,6 +2562,7 @@ var float bUp    = na
 var float bDn    = na
 var float bSlope = na
 var bool  bEarly = false
+var int   bPow   = 0
 var array<float> ps = array.new_float()
 var array<float> hs = array.new_float()
 var array<float> lw = array.new_float()
@@ -2577,6 +2583,8 @@ if barstate.isconfirmed and not na(rsi)
             bUp := pu
             bDn := pd
             bSlope := pm
+            float place = (close - pd - pm) / math.max(pu - pd, 0.000000001)
+            bPow := f_power(cBreak > 0 ? rsi - cUp : cDn - rsi, cBreak * (rsi - rsi[1]), cBreak > 0 ? place : 1 - place)
             bEarly := cBreak > 0 ? close <= pu + pm : close >= pd + pm
             if showPch
                 line.new(bar_index - cLen, pu - pm * (cLen - 1), bar_index, pu + pm, color = color.new(colBrk, 30))
@@ -2619,9 +2627,9 @@ if barstate.isconfirmed and not na(rsi)
         string way = bDir > 0 ? "upwards" : "downwards"
         bool first = bAge == 1 and bEarly
         if first or out == bDir
-            string why = first ? "The RSI broke out of its channel " + way + ". Price has not yet" : "Price broke out of its channel " + way + ", after the RSI"
+            string why = (first ? "The RSI broke out of its channel " + way + ". Price has not yet" : "Price broke out of its channel " + way + ", after the RSI") + ". Strength " + str.tostring(bPow) + "%"
             if showBrk and (not first or showEar)
-                label.new(bar_index, bDir > 0 ? low : high, first ? w + "?" : w, style = bDir > 0 ? label.style_label_up : label.style_label_down, color = first ? color.new(colBrk, 45) : colBrk, textcolor = colTxt, size = size.small, tooltip = why)
+                label.new(bar_index, bDir > 0 ? low : high, (first ? w + "?" : w) + (showPow ? " " + str.tostring(bPow) + "%" : ""), style = bDir > 0 ? label.style_label_up : label.style_label_down, color = first ? color.new(colBrk, 45) : colBrk, textcolor = colTxt, size = size.small, tooltip = why)
                 alert("Break " + w + (first ? "?" : "") + (bDir > 0 ? " ▲ | " : " ▼ | ") + syminfo.ticker + " at " + str.tostring(close, format.mintick) + ". " + why, alert.freq_once_per_bar_close)
         if out != 0 or bAge > brWait
             bDir := 0
@@ -2637,6 +2645,7 @@ color c2 = input.color(color.gray, "Levels")
 string G = "Channel and breakout"
 bool  showCh   = input.bool(true, "Show the RSI channel", group = G)
 bool  showBr   = input.bool(true, "Show breakouts (UP / DN)", group = G)
+bool  showPw   = input.bool(true, "Show the strength %", group = G, tooltip = "How strong the RSI breakout is. Stronger ones were followed by price more often. It is not the chance of winning.")
 int   chMin    = input.int(16, "Shortest channel (candles)", minval = 8, maxval = 60, group = G)
 int   chMax    = input.int(60, "Longest channel (candles)", minval = 10, maxval = 60, group = G)
 float chWide   = input.float(26, "Widest channel (RSI points)", minval = 5, step = 1, group = G, tooltip = "Smaller = only tight channels, so fewer of them.")
@@ -2674,6 +2683,10 @@ f_channel(array<float> xs, array<float> hs, array<float> ls, int n) =>
         d := math.min(d, array.get(ls, s + j) - c - m * j)
     [m, c + m * (n - 1) + u, c + m * (n - 1) + d]
 
+// Strength of a breakout, 10 to 100: how far the RSI passed its line, how big its last step was, and how close price is to leaving its own channel
+f_power(float past, float jump, float place) =>
+    int(math.round(10 + 45 * math.max(0, math.min(1, (past - 1.5) / 5)) + 20 * math.max(0, math.min(1, jump / 10)) + 25 * math.max(0, math.min(1, (place - 0.6) / 0.5))))
+
 var array<float> rs = array.new_float()
 var int cLen  = 0
 var int cBack = 999
@@ -2681,6 +2694,10 @@ float cSlope  = na
 float cUp     = na
 float cDn     = na
 int   cBreak  = 0
+var array<float> ps = array.new_float()
+var array<float> hs = array.new_float()
+var array<float> lw = array.new_float()
+int cPow = 0
 var line lU = na
 var line lD = na
 if barstate.isconfirmed and not na(rsi)
@@ -2692,9 +2709,19 @@ if barstate.isconfirmed and not na(rsi)
         cUp := u + m
         cDn := d + m
         cBreak := rsi > cUp + chMargin ? 1 : rsi < cDn - chMargin ? -1 : 0
+        if cBreak != 0
+            [pm, pu, pd] = f_channel(ps, hs, lw, cLen)
+            float place = (close - pd - pm) / math.max(pu - pd, 0.000000001)
+            cPow := f_power(cBreak > 0 ? rsi - cUp : cDn - rsi, cBreak * (rsi - rsi[1]), cBreak > 0 ? place : 1 - place)
     array.push(rs, rsi)
+    array.push(ps, close)
+    array.push(hs, high)
+    array.push(lw, low)
     if array.size(rs) > 70
         array.shift(rs)
+        array.shift(ps)
+        array.shift(hs)
+        array.shift(lw)
     if cLen > 0 and showCh
         if na(lU)
             lU := line.new(bar_index, cUp, bar_index, cUp, color = colCh, width = 1)
@@ -2708,7 +2735,7 @@ if barstate.isconfirmed and not na(rsi)
         cBack := 0
         ended := true
         if showBr
-            label.new(bar_index, rsi, cBreak > 0 ? "UP" : "DN", style = cBreak > 0 ? label.style_label_up : label.style_label_down, color = cBreak > 0 ? colU : colD, textcolor = color.white, size = size.tiny, tooltip = "The RSI broke out of its channel " + (cBreak > 0 ? "upwards" : "downwards"))
+            label.new(bar_index, rsi, (cBreak > 0 ? "UP" : "DN") + (showPw ? " " + str.tostring(cPow) + "%" : ""), style = cBreak > 0 ? label.style_label_up : label.style_label_down, color = cBreak > 0 ? colU : colD, textcolor = color.white, size = size.tiny, tooltip = "The RSI broke out of its channel " + (cBreak > 0 ? "upwards" : "downwards") + ". Strength " + str.tostring(cPow) + "%")
         if not na(lU)
             line.set_color(lU, color.new(colCh, 55))
             line.set_color(lD, color.new(colCh, 55))
@@ -3436,7 +3463,7 @@ if(!SYMS.some(q=>q[0]===st.sym))SYMS.push([st.sym,st.sym]);
 Object.defineProperty(st,'tf',{enumerable:true,get:()=>tfOf(st.sym),set:v=>{st.tfBy[st.sym]=v}});
 // Saved copies of earlier built-in scripts that were never edited move to the current version
 const hash=t=>{let h=0;for(const c of t.trim().replace(/\r/g,''))h=(Math.imul(h,31)+c.codePointAt(0))>>>0;return h};
-const OLD={"4128135853":"LongWave","2414230165":"Smart Entry","788059388":"Smart Entry","2546046708":"Entry Check","3614699438":"Big Buy Sell","1443250244":"Big Buy Sell","3124829155":"ABCD Strength","1847331137":"ABCD Strength","4096921919":"ABCD Strength","649095573":"Simple Buy Sell","800062233":"Supertrend","901138486":"EMA 20 / 50","1305904757":"Bollinger Bands","2067340962":"MACD","2539632599":"RSI","3572436569":"ABCD Strength","3942444110":"ABCD Strength","3805135401":"RSI Trend","2719507921":"RSI Trend","594437818":"RSI","1118942602":"RSI Trend"};
+const OLD={"4128135853":"LongWave","2414230165":"Smart Entry","788059388":"Smart Entry","2546046708":"Entry Check","3614699438":"Big Buy Sell","1443250244":"Big Buy Sell","3124829155":"ABCD Strength","1847331137":"ABCD Strength","4096921919":"ABCD Strength","649095573":"Simple Buy Sell","800062233":"Supertrend","901138486":"EMA 20 / 50","1305904757":"Bollinger Bands","2067340962":"MACD","2539632599":"RSI","3572436569":"ABCD Strength","3942444110":"ABCD Strength","3805135401":"RSI Trend","2719507921":"RSI Trend","594437818":"RSI","1118942602":"RSI Trend","1166698476":"RSI","1913459967":"RSI Trend"};
 for(const i of st.inds){const k=i.src&&OLD[hash(i.src)];if(k)i.src=LIB[k]}
 let frozen=false;const save=()=>{if(frozen)return;st.at=Math.max(Date.now(),(st.at||0)+1);const t=JSON.stringify(st);try{localStorage.setItem(KEY,t)}catch{}dbPut(KEY,t)};
 const res={}, errs={}; let openSet=null;
@@ -3604,7 +3631,7 @@ function legend(){
  const pc=el('i',{textContent:`${ch>=0?'+':''}${ch.toFixed(2)}%`});pc.style.color=ch>=0?'var(--up)':'var(--dn)';first.append(pc);
  const mainL=el('div',{className:'leg m'},first);mainL.style.top='8px';o.append(mainL);
  if(st.inds.some(i=>i.on&&canRing(i)))first.querySelector('b').after(el('button',{className:'sigb',textContent:fewer()?'Fewer signals':'All signals',title:fewer()?'Show every signal':'Hide signals that did no better than luck',onclick(){setSig(fewer()?'all':'few')}}));
- {if(aiSym!==st.sym)aiLines();const v=aiView();if(v){const B=el('button',{className:'sigb '+AIC[v.view],textContent:'AI: '+v.view+(v.view==='WAIT'?'':' '+v.confidence+'%'),title:v.reason,onclick:aiShow});first.querySelector('b').after(B)}}
+ {if(aiSym!==st.sym)aiLines();const v=aiView();if(v){const B=el('button',{className:'sigb '+AIC[v.view],textContent:'AI: '+v.view+(v.view==='WAIT'?aiLean(v,' '):' '+v.confidence+'%'+(v.grade&&v.grade!=='NONE'?' '+v.grade.toLowerCase():'')),title:v.reason,onclick:aiShow});first.querySelector('b').after(B)}}
  const pw=chart.priceScale('right').width();
  const vi=vpInd();if(vi&&!st.ui?.leg){const v=profile(vpOpt(vi)),e=el('div',{textContent:vi.name});e.style.color='var(--dim)';if(v){const k=el('i',{textContent:`POC ${fmt(v.pocP)}  VAH ${fmt(v.vah)}  VAL ${fmt(v.val)}`});e.append(k)}mainL.append(e)}
  for(const s of [...shown,...gxTable()]){const row=el('div',{textContent:s.i.name});row.style.color='var(--dim)';const off=bars.findIndex(q=>q.openTime===s.r.t0);
@@ -4073,7 +4100,7 @@ function shortText(t,y){const f=t.split('\n')[0];let m;
  if(m=/^(PASS|FAIL|WAIT)(?:ED|ING)(.*)$/.exec(f))return m[1]+m[2];
  if(/^(High|Low)/.test(f))return f+(y==null||/\d/.test(f)?'':' '+fmt(y));
  return f.replace(/^BUY /i,'B ').replace(/^SELL /i,'S ').replace(/^LONG /,'L ').replace(/^SHORT /,'SH ').replace(/^Past ([AB])/,'P$1').replace(/ forming/,'').replace(/ past the? ?/,' past ').replace(/ to ([AB])/,'$1').replace(/^(Old|At) ([ABCD]).*/,'$1 $2')}
-const rank=t=>/^NOW|^PUSHED|^PULLED|BLOCKED|^QUIET/.test(t)?7:/^(High|Low)/.test(t)?5:/^(STRONG|PASSED|FAILED|WAITING|[BS]( \d+%)?$|(UP|DN)\??$)/.test(t)?4:/^(REVERSAL|TURN|LONG|SHORT|Past)/.test(t)?3:/^(Old|At |Cancelled)/.test(t)?0:2;
+const rank=t=>/^NOW|^PUSHED|^PULLED|BLOCKED|^QUIET/.test(t)?7:/^(High|Low)/.test(t)?5:/^(STRONG|PASSED|FAILED|WAITING|[BS]( \d+%)?$|(UP|DN)\??( \d+%)?$)/.test(t)?4:/^(REVERSAL|TURN|LONG|SHORT|Past)/.test(t)?3:/^(Old|At |Cancelled)/.test(t)?0:2;
 const clear=c=>{const m=/^#[0-9a-f]{6}([0-9a-f]{2})$/i.exec(c||'');return m?parseInt(m[1],16)<60:c===''||c==='transparent'};
 const SS={auto:10,tiny:9,small:10,normal:11,large:13,huge:16};
 let HITS=[],labAsk=()=>{};
@@ -4097,7 +4124,7 @@ function drawLabels({context:c,mediaSize:m}){HITS=[];if(!bars.length)return;cons
   const sgn=t.dir==='up'?1:-1,tries=!o.tidy||t.pri===7?1:t.pri===0?1:t.pri>=5?6:t.pri>=3?4:3;let ok=null;
   for(let k=0;k<tries;k++){const Y=y+sgn*k*(h+3);if(k&&(Y<2||Y+h>H-2))break;if(!o.tidy||t.pri===7||!put.some(r=>x<r[0]+r[2]+2&&x+w+2>r[0]&&Y<r[1]+r[3]+2&&Y+h+2>r[1])){ok=[x,Y,w,h,k];break}}
   // A single letter is small enough to step aside instead of turning into an arrow
-  if(!ok&&/^([BS]( \d+%)?|(UP|DN)\??)$/.test(t.text))for(const[i,j]of[[-1,0],[1,0],[-1,1],[1,1],[-2,0],[2,0],[-3,0],[3,0]]){const X=x+i*(w+4),Y=y+sgn*j*(h+3);if(X<2||X+w>W-2||Y<2||Y+h>H-2||hits(X,Y,w,h,put))continue;ok=[X,Y,w,h,1];break}
+  if(!ok&&/^([BS]( \d+%)?|(UP|DN)\??( \d+%)?)$/.test(t.text))for(const[i,j]of[[-1,0],[1,0],[-1,1],[1,1],[-2,0],[2,0],[-3,0],[3,0]]){const X=x+i*(w+4),Y=y+sgn*j*(h+3);if(X<2||X+w>W-2||Y<2||Y+h>H-2||hits(X,Y,w,h,put))continue;ok=[X,Y,w,h,1];break}
   if(ok){put.push(ok);draw.push([t,ls,ok]);HITS.push([...ok.slice(0,4),t.full])}
   else if(!t.bare&&t.pri>0){draw.push([t]);HITS.push([t.x-6,t.dir==='up'?t.y:t.y-12,12,12,t.full])}}
  for(const[t,ls,r]of draw.reverse()){
@@ -4226,6 +4253,7 @@ const AIURL='https://mslevzkqihxrobbkdqzu.supabase.co/functions/v1/chart-agent',
 let aiD=null,aiErr='',aiLn=[],aiAt=0,aiSym='';
 const aiId=()=>/^(PAXG|XAU)/.test(st.sym)?'gold':st.sym.startsWith('BTCUSD')?'bitcoin':'',aiOld=v=>Date.now()-v.at>36e5;
 function aiView(){const v=aiD?.markets?.[aiId()];return v&&!v.shut&&!aiOld(v)?v:null}
+const aiLean=(v,p)=>v.lean==='UP'?p+'▲':v.lean==='DOWN'?p+'▼':'';
 function aiShow(){if($('side').hidden)$('toggle').click();$('d8').open=true;$('d8').scrollIntoView()}
 function aiLines(){for(const l of aiLn)try{candle.removePriceLine(l)}catch{}aiLn=[];aiSym=st.sym;const id=aiId(),c=aiD?.open?.[id];if(!c||AIM[id][1]!==st.sym)return;aiLn=[['AI '+(c.dir>0?'buy':'sell'),c.entry,'#959cab'],['AI wrong',c.stop,'#ef5350'],['AI target',c.target,'#26a69a']].map(([title,price,color])=>candle.createPriceLine({price,color,title,lineWidth:1,lineStyle:2,axisLabelVisible:true}))}
 function aiDraw(){const E=el('div'),p=(t,c)=>{const n=el('p',{textContent:t});if(c)n.className=c;return n},ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'},R=x=>(x>0?'+':'')+x.toFixed(2)+'R';
@@ -4234,14 +4262,16 @@ function aiDraw(){const E=el('div'),p=(t,c)=>{const n=el('p',{textContent:t});if
  else{if(aiErr)E.append(p(aiErr,'ais'));if(aiD.problem)E.append(p('Problem: '+aiD.problem,'ais'));
   for(const[id,[name]]of Object.entries(AIM)){const v=aiD.markets[id],c=aiD.open[id],k=el('div',{className:'aic'}),dp=id==='gold'?2:0,f=x=>x.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});E.append(k);
    if(!v||v.shut){k.append(el('b',{textContent:name}),p(id==='gold'?'Gold is closed for the weekend. The agent starts again Monday at about 01:00.':'No view yet.','dim'));if(!c)continue}
-   else{const q=el('span',{className:'aiv '+AIC[v.view],textContent:v.view+(v.view==='WAIT'?'':`, ${v.confidence}% sure`)});k.append(q,el('b',{textContent:name}),p(v.reason));if(v.note)k.append(p(v.note,'dim'));if(v.watch)k.append(p('Watching: '+v.watch,'dim'))}
-   if(c)k.append(p(`Open call: ${c.dir>0?'BUY':'SELL'} from ${f(c.entry)}. Wrong at ${f(c.stop)}. Target ${f(c.target)}. ${ago(c.t)}.`),...(c.quiet?[p('This kind of call has been losing, so it did not ring.','dim')]:[]));
+   else{const q=el('span',{className:'aiv '+AIC[v.view],textContent:v.view+(v.view==='WAIT'?(v.lean==='UP'?', leans up':v.lean==='DOWN'?', leans down':''):`${v.grade&&v.grade!=='NONE'?', '+v.grade.toLowerCase():''}, ${v.confidence}% sure`)});k.append(q,el('b',{textContent:name}),p(v.reason));if(v.note)k.append(p(v.note,'dim'));if(v.watch)k.append(p('Watching: '+v.watch,'dim'));
+    if(v.zones?.length){const T=el('table',{className:'aiz'},el('caption',{textContent:'Volume areas'}));for(const z of [...v.zones].sort((a,b)=>b.p-a.p))T.append(el('tr',{title:z.note||''},el('td',{},el('i',{className:'z'+z.level}),el('span',{textContent:z.level[0].toUpperCase()+z.level.slice(1)})),el('td',{textContent:f(z.p)+(z.d>0?' ▲':' ▼')}),el('td',{textContent:z.expect==='TURN'?'may turn back':z.expect==='PASS'?'may go through':'unclear'}),el('td',{textContent:z.expect==='UNSURE'?'':z.chance+'%'})));k.append(T)}}
+   if(c)k.append(p(`Open call: ${c.dir>0?'BUY':'SELL'}${c.grade?', '+c.grade.toLowerCase()+' grade,':''} from ${f(c.entry)}. Wrong at ${f(c.stop)}. Target ${f(c.target)}. ${ago(c.t)}.`),...(c.quiet?[p('This kind of call has been losing, so it did not ring.','dim')]:[]));
    if(v&&!v.shut)k.append(p('Checked '+ago(v.at)+(aiOld(v)?'. This view is old.':''),'dim'))}
   const t=aiD.total;E.append(p(t?`Score: ${t.n} closed call${t.n===1?'':'s'}, ${Math.round(100*t.won/t.n)}% won, ${R(t.avg)} on average.`+(t.n<30?' Too few to trust yet (30 or more).':''):'Score: no closed calls yet.'));
   const more=(h,L)=>{if(L.length)E.append(el('details',{},el('summary',{textContent:h}),el('ul',{},...L.map(x=>el('li',{textContent:x})))))};
   more('Last calls',aiD.calls.map(c=>`${new Date(c.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} ${AIM[c.market][0]} ${c.dir>0?'BUY':'SELL'}: ${c.how}, ${R(c.r)}`));
+  const pc=(a,b)=>Math.round(100*a/b)+'%';more('Score by grade',Object.entries(aiD.grades||{}).map(([k,g])=>`${k[0]+k.slice(1).toLowerCase()}: ${g.n}, ${pc(g.won,g.n)} won, ${R(g.avg)}`));more('Score on volume areas',Object.entries(aiD.areas||{}).map(([k,q])=>`${k[0].toUpperCase()+k.slice(1)}: reached ${q.n}, turned back ${pc(q.back,q.n)}${q.said?`, AI right ${q.right} of ${q.said}`:''}`));
   more('Score by kind of call',Object.entries(aiD.groups).map(([k,g])=>`${k[0].toUpperCase()+k.slice(1)}: ${g.n}, ${Math.round(100*g.won/g.n)}% won, ${R(g.avg)}`));more('What it has learned',aiD.lessons);
-  E.append(p(`1R = the distance to "wrong". Cost this month: $${aiD.cost.toFixed(2)} of $${aiD.cap}. On trial. General market view, not financial advice.`,'dim'));
+  E.append(p(`1R = the distance to "wrong". Cost this month: $${aiD.cost.toFixed(2)} of $${aiD.cap}. High and medium grade calls ring your phone, low ones are only scored. On trial. General market view, not financial advice.`,'dim'));
   const v=aiView();$('aisum').textContent=v?v.view:''}
  const was=[...$('ai').querySelectorAll('details')].filter(d=>d.open).map(d=>d.firstChild.textContent);$('ai').replaceChildren(E);for(const d of $('ai').querySelectorAll('details'))d.open=was.includes(d.firstChild.textContent)}
 async function aiLoad(force){if(!st.ai||(!force&&(document.hidden||Date.now()-aiAt<17e4))){aiDraw();return}aiAt=Date.now();
