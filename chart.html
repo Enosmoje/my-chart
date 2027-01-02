@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010204">
+<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010205">
 <title>TradeNBias Charts</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -16,7 +16,7 @@ button.main{background:var(--acc);color:#0b1220;font-weight:600}
 input:not([type=checkbox]):not([type=color]),select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
 [hidden]{display:none!important}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
-#brand{display:flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font-weight:600;margin-right:4px}#brand svg{color:#f4b63f}header.slim #brand{display:none}@media(max-width:1180px){#brand span{display:none}}
+#brand{display:flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font-weight:600;margin-right:4px}#brand svg{color:#f4b63f}header.slim #brand{display:none}#msite{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:7px 11px;white-space:nowrap}#msite[hidden]{display:none}@media(max-width:1180px){#brand span{display:none}}
 #agd{height:auto;max-height:92dvh;width:min(560px,94vw);overflow:auto}#agf{display:flex;flex-direction:column;gap:10px}#agf label{display:flex;flex-direction:column;gap:4px;font-size:13px}#agf label.ck{flex-direction:row;align-items:center;gap:8px}#agf p{margin:0;font-size:12.500px}#agf a{color:#a9cbff}#agf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#agf .mod{display:flex;gap:6px}#agf .mod input{flex:1}#agf button{border-color:var(--line)}#agf textarea{min-height:84px;resize:vertical}#agmsg:empty{display:none}#agadd{width:100%;border-color:var(--line);margin:0 0 8px}#ai .prow{display:flex;flex-wrap:wrap;gap:6px}#ai .prow button{border-color:var(--line);padding:5px 10px}@media(max-width:520px){#agf .two{grid-template-columns:1fr}}
 #tbtn{border-color:var(--line)}
 #more2{margin-left:auto;border-color:var(--line);display:flex;align-items:center;gap:5px}#more2[hidden]{display:none}
@@ -103,7 +103,7 @@ dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{backgr
  <button id="tbtn" aria-haspopup="true" aria-expanded="false">Tools</button>
  <div id="ctw"><select id="ct" aria-label="Chart type"></select><input type="number" id="brick" min="0" step="any" aria-label="Brick size in dollars" title="Brick size in dollars. Empty = automatic" hidden></div>
  <span id="stat" class="dim" role="status"></span>
- <button id="bell"></button><button id="toggle">Indicators</button><button id="more2" hidden aria-controls="tfs"></button>
+ <button id="bell"></button><button id="toggle">Indicators</button><a id="msite" href="https://tradenbias.com/" hidden>Main site</a><button id="more2" hidden aria-controls="tfs"></button>
 </header>
 <div id="note" hidden></div>
 <main><nav id="tools" aria-label="Drawing tools"></nav><div id="wrap"><div id="chart"></div><div id="over"></div><div id="tip" hidden></div><div id="tmenu" hidden role="group" aria-label="All tools"></div><div id="ring" hidden role="alert"><div><b id="ringT"></b><div id="ringM"></div></div><button id="ringS" hidden></button><button id="ringX">Stop</button></div><button id="legBtn"></button><div id="nav" role="group" aria-label="Move and zoom"></div>
@@ -116,7 +116,7 @@ dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{backgr
 <details id="d7"><summary>Signal score</summary><div id="score"></div><p class="dim">Counts every signal on the candles loaded now, for this symbol and timeframe. Won = price moved 1.5 ATR its way before 1.5 ATR against it, so 50% is luck. After spread = average result per trade, where 1.00 is the amount risked.</p><div class="set"><label for="spr">Spread in $</label><input type="number" id="spr" min="0" step="0.01"></div></details>
 <details id="d6"><summary>Labels</summary><div class="set" id="labs"></div></details>
 <details id="d4"><summary>Chart colors</summary><div class="set" id="cols"></div></details>
-<p class="dim" id="ver">TradeNBias Charts, version 2 Jan 2027, no. 4</p></aside></main>
+<p class="dim" id="ver">TradeNBias Charts, version 2 Jan 2027, no. 5</p></aside></main>
 <dialog id="mkt" aria-labelledby="mkh"><div class="hd"><h2 id="mkh">Find a market</h2><button id="mkx">Close</button></div><input type="search" id="mkq" placeholder="Search: silver, tesla, oil, zar, eth" aria-label="Search markets" autocomplete="off"><div id="mkc" role="group" aria-label="Kind of market"></div><div id="mkl"></div><p class="dim" style="margin:0;font-size:12px">Prices are from Binance. Metals, oil and shares are futures that follow the real price, so they can differ a little from your broker.</p></dialog>
 <dialog id="myd" aria-labelledby="myh"><h2 id="myh">Load this setup?</h2><p id="myi"></p><div class="col"><button class="main" id="myall">Replace my setup<small>Indicators, settings, drawings and alarm choices. You can undo this.</small></button><button id="mydraw">Add only the drawings<small>Keeps everything you have now.</small></button><button id="myno">Cancel</button></div></dialog>
 <dialog id="agd" aria-labelledby="agh"><form id="agf"><h2 id="agh" style="margin:0">Add your AI agent</h2>
@@ -3768,7 +3768,7 @@ $('ct').replaceChildren(...Object.entries(CT).map(([k,t])=>el('option',{value:k,
 $('brick').onchange=e=>{const v=+e.target.value;st.brick={...st.brick,[st.sym+st.tf]:v>0?v:0};setType('renko')};
 // Small screens start with a slim top row; it closes again after a choice
 const small=matchMedia('(max-width:760px),(max-height:480px)');let menuOpen=false;
-function slim(open=false){menuOpen=open;const on=small.matches,m=$('more2');m.hidden=!on;document.querySelector('header').classList.toggle('slim',on&&!open);if(on)m.setAttribute('aria-expanded',open);else m.removeAttribute('aria-expanded');m.textContent=open?'Close ▴':'Menu';m.setAttribute('aria-label',open?'Close the top menu':'Open the top menu: timeframe, chart type, indicators');$('tools').classList.toggle('off',on&&!!st.ui?.nobar);try{alarmBtn()}catch{}}
+function slim(open=false){menuOpen=open;const on=small.matches,m=$('more2');m.hidden=!on;$('msite').hidden=!(on&&open);document.querySelector('header').classList.toggle('slim',on&&!open);if(on)m.setAttribute('aria-expanded',open);else m.removeAttribute('aria-expanded');m.textContent=open?'Close ▴':'Menu';m.setAttribute('aria-label',open?'Close the top menu':'Open the top menu: timeframe, chart type, indicators');$('tools').classList.toggle('off',on&&!!st.ui?.nobar);try{alarmBtn()}catch{}}
 $('more2').onclick=()=>slim(!menuOpen);small.addEventListener('change',()=>slim());
 function heads(){
  $('ct').value=ct();$('brick').hidden=!isRk();if(document.activeElement!==$('brick')){$('brick').value=+st.brick?.[st.sym+st.tf]||'';$('brick').placeholder=raw.length&&isRk()?'Auto '+rkSize:'Brick $'}
