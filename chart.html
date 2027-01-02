@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010205">
+<html lang="en"><head><meta charset="utf-8"><meta name="chart-version" content="2027010206">
 <title>TradeNBias Charts</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -116,7 +116,7 @@ dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{backgr
 <details id="d7"><summary>Signal score</summary><div id="score"></div><p class="dim">Counts every signal on the candles loaded now, for this symbol and timeframe. Won = price moved 1.5 ATR its way before 1.5 ATR against it, so 50% is luck. After spread = average result per trade, where 1.00 is the amount risked.</p><div class="set"><label for="spr">Spread in $</label><input type="number" id="spr" min="0" step="0.01"></div></details>
 <details id="d6"><summary>Labels</summary><div class="set" id="labs"></div></details>
 <details id="d4"><summary>Chart colors</summary><div class="set" id="cols"></div></details>
-<p class="dim" id="ver">TradeNBias Charts, version 2 Jan 2027, no. 5</p></aside></main>
+<p class="dim" id="ver">TradeNBias Charts, version 2 Jan 2027, no. 6</p></aside></main>
 <dialog id="mkt" aria-labelledby="mkh"><div class="hd"><h2 id="mkh">Find a market</h2><button id="mkx">Close</button></div><input type="search" id="mkq" placeholder="Search: silver, tesla, oil, zar, eth" aria-label="Search markets" autocomplete="off"><div id="mkc" role="group" aria-label="Kind of market"></div><div id="mkl"></div><p class="dim" style="margin:0;font-size:12px">Prices are from Binance. Metals, oil and shares are futures that follow the real price, so they can differ a little from your broker.</p></dialog>
 <dialog id="myd" aria-labelledby="myh"><h2 id="myh">Load this setup?</h2><p id="myi"></p><div class="col"><button class="main" id="myall">Replace my setup<small>Indicators, settings, drawings and alarm choices. You can undo this.</small></button><button id="mydraw">Add only the drawings<small>Keeps everything you have now.</small></button><button id="myno">Cancel</button></div></dialog>
 <dialog id="agd" aria-labelledby="agh"><form id="agf"><h2 id="agh" style="margin:0">Add your AI agent</h2>
@@ -2648,6 +2648,66 @@ if barstate.isconfirmed and not na(rsi)
         if out != 0 or bAge > brWait
             bDir := 0
 </script>
+<script type="text/plain" id="emax">//@version=6
+indicator("EMA Cross", overlay = true, max_labels_count = 500)
+
+// BUY  = price passes up through the 8 EMA and moves away from it with strength
+// SELL = price passes down through the 8 EMA and moves away from it with strength
+// A cross that starts weak can still give its signal within a few candles, if a strong candle follows.
+// The % is the strength of the cross, 10 to 100. It is not the chance of winning.
+// Each mark is decided when a candle closes. It is never moved or removed afterwards.
+
+string G1 = "Average"
+int    len     = input.int(8, "EMA length", minval = 2, group = G1)
+float  src     = input.source(close, "EMA source", group = G1)
+bool   showEma = input.bool(true, "Show the EMA line", group = G1)
+string G2 = "Signals"
+string which   = input.string("Strong moves only", "Signals to show", options = ["Strong moves only", "Every cross"], group = G2, tooltip = "Price crosses the EMA often when it moves sideways. Strong moves only leaves those small crosses out.")
+int    strong  = input.int(60, "A strong move is at least (%)", minval = 10, maxval = 100, step = 5, group = G2, tooltip = "Higher = fewer signals. Lower = more signals.")
+int    waitFor = input.int(5, "Wait for strength (candles)", minval = 0, maxval = 20, group = G2, tooltip = "How long after the cross a strong candle may still give the signal. 0 = only the candle that crosses.")
+bool   showPct = input.bool(true, "Show the strength %", group = G2, tooltip = "How strong the move looks: the size of the candle, how far it closed from the EMA, and how close it closed to its own high or low. It is not the chance of winning.")
+bool   useMain = input.bool(false, "Only with the main trend", group = G2, tooltip = "BUY only above the main average, SELL only below it.")
+int    mainLen = input.int(200, "Main average", minval = 10, group = G2)
+string G3 = "Colors"
+color  colEma  = input.color(#ffeb3b, "EMA line", group = G3)
+color  colBuy  = input.color(#00897b, "BUY", group = G3)
+color  colSell = input.color(#d32f2f, "SELL", group = G3)
+color  colTxt  = input.color(#ffffff, "Label text", group = G3)
+
+float ema  = ta.ema(src, len)
+float main = ta.ema(close, mainLen)
+float atr  = ta.atr(14)
+plot(showEma ? ema : na, "EMA", color = colEma, linewidth = 2)
+
+f_part(float x) => math.max(0.0, math.min(1.0, nz(x)))
+
+// side: 1 = price is above the EMA, -1 = below it. wait: candles left for a strong candle to follow the cross
+var int side = 0
+var int wait = -1
+if barstate.isconfirmed and not na(ema) and not na(atr)
+    int  now   = close > ema ? 1 : close < ema ? -1 : side
+    bool cross = side != 0 and now != side
+    wait := cross ? waitFor : wait - 1
+    side := now
+    bool buy = now > 0
+    // Strength: 35 for the candle body, 35 for the distance from the EMA, 20 for where the candle closed, plus 10
+    float body = f_part(now * (close - open) / atr / 1.2)
+    float away = f_part(now * (close - ema) / atr / 0.8)
+    float ends = f_part((buy ? close - low : high - close) / math.max(high - low, 0.000000001))
+    int   pct  = int(math.round(10 + 35 * body + 35 * away + 20 * ends))
+    bool  big  = pct >= strong and now * (close - open) > 0
+    bool  ok   = not useMain or (buy ? close > main : close < main)
+    if wait >= 0 and ok and (big or (cross and which == "Every cross"))
+        string p = str.tostring(pct) + "%"
+        string w = buy ? "BUY" : "SELL"
+        string why = "Price " + (cross ? "passed " + (buy ? "above" : "below") : "is moving " + (buy ? "up" : "down") + ", away from") + " the " + str.tostring(len) + " EMA"
+        color  c = buy ? colBuy : colSell
+        label.new(bar_index, buy ? low : high, w + (showPct ? " " + p : ""), style = buy ? label.style_label_up : label.style_label_down, color = big ? c : color.new(c, 50), textcolor = colTxt, size = size.small, tooltip = w + ", strength " + p + ". " + why)
+        // The alarm rings for strong moves only
+        if big
+            wait := -1
+            alert("EMA " + w + " " + p + (buy ? " ▲ | " : " ▼ | ") + syminfo.ticker + " at " + str.tostring(close, format.mintick) + ". " + why, alert.freq_once_per_bar_close)
+</script>
 <script type="text/plain" id="rsip">//@version=6
 indicator("RSI", overlay = false, max_labels_count = 200, max_lines_count = 100)
 
@@ -3244,6 +3304,7 @@ const LIB={
 'Push and Pull':$('pushp').textContent,
 'Break Check':$('breakc').textContent,
 'RSI Trend':$('rsit').textContent,
+'EMA Cross':$('emax').textContent,
 'Entry Check':$('entryc').textContent,
 'Smart Entry':$('smarte').textContent,
 'EMA 20 / 50':head('EMA 20 / 50',true)+`int fast = input.int(20, "Fast length", minval = 1)
@@ -3456,7 +3517,7 @@ int side = morning or (not evening and (soldiers or (not crows and (engulfUp or 
 if t != "" and barstate.isconfirmed
     color k = side == 1 ? c1 : side == -1 ? c2 : c3
     label.new(bar_index, side == 1 ? low : high, names ? t : "", style = side == 1 ? label.style_label_up : label.style_label_down, color = color.new(k, 100), textcolor = k, size = size.tiny, tooltip = t)`]}};
-const GROUPS={'Special':['ABCD Strength','RSI Trend','Smart Entry','Break Check','Entry Check','Big Buy Sell','Push and Pull','Simple Buy Sell','LongWave','Volume Profile','Gamma Exposure'],'Trend':['EMA 20 / 50','Supertrend'],'Momentum':['RSI','MACD'],'Volatility':['Bollinger Bands'],'Volume':[],'Levels and patterns':[]};
+const GROUPS={'Special':['ABCD Strength','RSI Trend','EMA Cross','Smart Entry','Break Check','Entry Check','Big Buy Sell','Push and Pull','Simple Buy Sell','LongWave','Volume Profile','Gamma Exposure'],'Trend':['EMA 20 / 50','Supertrend'],'Momentum':['RSI','MACD'],'Volatility':['Bollinger Bands'],'Volume':[],'Levels and patterns':[]};
 for(const g in STD)for(const n in STD[g]){const[o,b]=STD[g][n];LIB[n]=`//@version=6\nindicator("${n}", overlay = ${!!o}${/label\.new/.test(b)?', max_labels_count = 500':/line\.new/.test(b)?', max_lines_count = 500':''})\n`+b;GROUPS[g].push(n)}
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 
@@ -4091,10 +4152,10 @@ setInterval(()=>{if(gxInd()&&!document.hidden){gxLoad();gxNow();legend();gxAsk()
 // Tested on 4 months of real gold: apart from STRONG, no signal type beat a coin flip after the spread. "Fewer" hides those
 const fewer=()=>(st.lab?.sig||'few')==='few';
 const NOISE=/^(BIG|REVERSAL|TURN|BUY\b|SELL\b|PASSED|FAILED|HELD|LOST|Past [AB]|LONG|SHORT|LongWave|3 in a row|Get ready|GET READY|READY|TESTING|Cancelled|CANCELLED|Old [ABCD]|At [ABCD])/;
-const muted=(i,t)=>fewer()&&!!LIB[i.name]&&(NOISE.test(t)||isBBS(i)||isEC(i));
+const muted=(i,t)=>fewer()&&!!LIB[i.name]&&i.name!=='EMA Cross'&&(NOISE.test(t)||isBBS(i)||isEC(i));
 const setSig=v=>{st.lab={...LB(),sig:v};save();labList();alarmList();legend();labAsk()};
 const spreadOf=()=>st.lab?.spread?.[st.sym]??(/^(PAXG|XAUT|XAU)/.test(st.sym)?.2:+((raw.at(-1)?.close||0)*2e-4).toPrecision(2));
-const KIND=m=>/^(STRONG|REVERSAL|TURN|PASSED|FAILED|Past A|Past B|LongWave|RSI SELL|RSI BUY|Break UP|Break DN)/.exec(m)?.[1]||(/^BIG (BUY|SELL)/.test(m)?'BIG':/^(BUY|SELL)\b/.test(m)?'BUY / SELL':null);
+const KIND=m=>/^(STRONG|REVERSAL|TURN|PASSED|FAILED|Past A|Past B|LongWave|RSI SELL|RSI BUY|EMA SELL|EMA BUY|Break UP|Break DN)/.exec(m)?.[1]||(/^BIG (BUY|SELL)/.test(m)?'BIG':/^(BUY|SELL)\b/.test(m)?'BUY / SELL':null);
 // Each signal is followed until price moves 1.5 ATR its way (win) or 1.5 ATR against it (loss). Both in one candle is a loss
 function scores(){if(bars.length<60||isRk())return[];const atr=[],n=bars.length;let a=bars[0].high-bars[0].low;for(let i=0;i<n;i++){const b=bars[i],p=bars[i-1]?.close??b.open;a+=(Math.max(b.high-b.low,Math.abs(b.high-p),Math.abs(b.low-p))-a)/14;atr.push(a)}
  const at=new Map(bars.map((b,i)=>[b.openTime,i])),S={},sp=spreadOf();
